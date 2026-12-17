@@ -11,6 +11,19 @@ Neither add-on modifies the files of DVSwitch, its dashboard package, or AllScan
 
 > Not affiliated with or endorsed by the AllStarLink, DVSwitch, BrandMeister or AllScan projects.
 
+## Screenshots
+*Call signs, IDs and addresses are replaced with placeholders.*
+
+| DVSwitch dashboard (dark) | DVSwitch dashboard (light) |
+|---|---|
+| ![dark](docs/screenshots/dvswitch-dark.png) | ![light](docs/screenshots/dvswitch-light.png) |
+| **Tune box: one-line search by TG or name** | **Phone layout** |
+| ![tune](docs/screenshots/tune-dropdown.png) | <img src="docs/screenshots/phone.png" width="300"> |
+
+**AllScan:** node status banner and themed tables
+
+![allscan](docs/screenshots/allscan-dark.png)
+
 ## Tested with
 - Raspberry Pi 3B, Debian 13 "trixie", ASL3 (Asterisk 22 / app_rpt)
 - `dvswitch-server` with STFU, Analog_Bridge 1.6.4, `dvswitch-dashboard` 1.6.1
