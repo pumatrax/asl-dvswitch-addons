@@ -5,7 +5,7 @@ Unofficial add-ons for **AllStarLink 3 + DVSwitch** nodes:
 | Add-on | What it does |
 |---|---|
 | [`stfu2dashboard/`](stfu2dashboard/) | Shows **STFU-mode** BrandMeister calls on the stock DVSwitch dashboard, with **packet loss, BER and jitter** measured from the live Rewind stream |
-| [`dvswitch-skin/`](dvswitch-skin/) | Modern dark/light theme for the stock **DVSwitch dashboard** and **AllScan**: a big "On air now / Last heard" card, a node status banner, a phone layout, and a fix for the **RX Monitor** being silent over https |
+| [`dvswitch-skin/`](dvswitch-skin/) | Modern dark/light theme for the stock **DVSwitch dashboard** and **AllScan**: a big "On air now / Last heard" card, a node status banner, a phone layout, a fix for the **RX Monitor** being silent over https, and a **node control panel** (mode, tune, disconnect, presets) |
 
 Neither add-on modifies the files of DVSwitch, its dashboard package, or AllScan. Package and AllScan updates keep working, and each add-on can be removed with one command.
 
@@ -31,7 +31,7 @@ sudo systemctl daemon-reload && sudo systemctl enable --now stfu2dashboard
 
 # skins (Apache)
 sudo install -d /usr/local/share/dvswitch-skin
-sudo install -m644 dvswitch-skin/{skin.css,skin.js,lookup.php,allscan.css,allscan.js} /usr/local/share/dvswitch-skin/
+sudo install -m644 dvswitch-skin/{skin.css,skin.js,lookup.php,allscan.css,allscan.js,ctl.php,control.js} /usr/local/share/dvswitch-skin/
 sudo install -m644 dvswitch-skin/dvswitch-skin.conf /etc/apache2/conf-available/
 sudo a2enmod substitute && sudo a2enconf dvswitch-skin && sudo systemctl reload apache2
 ```

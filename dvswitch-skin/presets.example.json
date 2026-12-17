@@ -1,0 +1,6 @@
+[
+  {"label": "Worldwide",     "mode": "BM", "tg": "91"},
+  {"label": "North America", "mode": "BM", "tg": "93"},
+  {"label": "USA",           "mode": "BM", "tg": "3100"},
+  {"label": "Parrot",        "mode": "BM", "tg": "9990"}
+]

@@ -30,10 +30,27 @@ The Light, Dark and Classic choice is shared between both pages on the same host
   - Nodes that aren't in the ASL database (for example a private DVSwitch node such as 1888) show their Favorites label.
 - AllScan's live event stream (`text/event-stream`) isn't filtered. Only HTML pages get the skin.
 
+## Node control panel (`ctl.php`, `control.js`, `presets.example.json`)
+A "Node control" card above the On-air card (Modern skin only; collapsible):
+- **Mode buttons:** DMR, BM STFU, YSF, NXDN, P25 and D-Star (asks for confirmation first)
+- **Tune box** with autocomplete from DVSwitch's own TG/reflector lists. Accepts a number, a reflector, `host:port`, or a name ("tristate").
+- **Disconnect:** tunes the mode's Unlink target (4000 on BrandMeister, `disconnect` on YSF, 9999 on NXDN/P25, `U` on D-Star)
+- **Preset chips:**
+  - the node-wide set comes from `/etc/dvswitch-skin/presets.json` (copy `presets.example.json` there)
+  - "Save current" adds per-browser presets
+  - a `"mode":"BM"` preset works in DMR or STFU; any other mode switches first
+- **Recent** tunes per mode, slot 1/2, mute, refresh status, reload databases
+
+`ctl.php` runs only these allow-listed `dvswitch.sh` commands: `mode`, `tune`, `slot`, `mute`, `info`, `reloadDatabase`.
+- It needs no root. It requires POST, the custom header and same-origin, which other websites can't trigger.
+- Every argument is validated, and no shell is involved.
+- Each command is logged: `journalctl -t dvswitch-skin`.
+
 ## Install
 ```sh
 sudo install -d /usr/local/share/dvswitch-skin
-sudo install -m644 skin.css skin.js lookup.php allscan.css allscan.js /usr/local/share/dvswitch-skin/
+sudo install -m644 skin.css skin.js lookup.php allscan.css allscan.js ctl.php control.js /usr/local/share/dvswitch-skin/
+sudo install -D -m644 presets.example.json /etc/dvswitch-skin/presets.json
 sudo install -m644 dvswitch-skin.conf /etc/apache2/conf-available/
 sudo a2enmod substitute && sudo a2enconf dvswitch-skin && sudo systemctl reload apache2
 ```
