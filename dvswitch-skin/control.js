@@ -98,20 +98,42 @@
     renderRecent();
   }
 
-  function fillDatalist(items) {
-    var dl = document.getElementById("dvs-c-list");
-    if (dl.dataset.mode === st.mode) return;
-    dl.dataset.mode = st.mode;
-    dl.textContent = "";
-    items.forEach(function (r) {
-      var o = document.createElement("option");
-      o.value = r[0]; o.label = r[1];
-      o.textContent = r[1];
-      dl.appendChild(o);
-    });
+  function fillDatalist() {
     if (st.name === "" && $(".c-name").textContent === "") {
       $(".c-name").textContent = nameFor(st.mode, st.last_tune || st.tg);
     }
+  }
+
+  // ---------- one-line suggestion dropdown (replaces the browser datalist) ----------
+  var sugIdx = -1;
+  function suggest() {
+    var box = $(".c-sugg"), q = $(".c-input").value.trim().toLowerCase();
+    var list = (st && lists[st.mode]) || [];
+    var hits = !q ? list : list.filter(function (r) {
+      return r[0].toLowerCase().indexOf(q) === 0 || r[1].toLowerCase().indexOf(q) >= 0;
+    });
+    hits = hits.slice(0, 60);
+    box.textContent = "";
+    sugIdx = -1;
+    hits.forEach(function (r) {
+      var it = el("div", "it");
+      it.appendChild(el("span", "tg", r[0]));
+      it.appendChild(el("span", "nm", r[1]));
+      it.dataset.v = r[0];
+      it.onmousedown = function (e) { e.preventDefault(); closeSugg(); tune(r[0]); };
+      box.appendChild(it);
+    });
+    box.classList.toggle("open", hits.length > 0);
+  }
+  function closeSugg() { var b = $(".c-sugg"); b.classList.remove("open"); sugIdx = -1; }
+  function moveSugg(d) {
+    var items = card.querySelectorAll(".c-sugg .it");
+    if (!items.length) return false;
+    if (sugIdx >= 0) items[sugIdx].classList.remove("sel");
+    sugIdx = (sugIdx + d + items.length) % items.length;
+    items[sugIdx].classList.add("sel");
+    items[sugIdx].scrollIntoView({ block: "nearest" });
+    return true;
   }
 
   function bmFamily(m) { return m === "DMR" || m === "STFU"; }
@@ -246,8 +268,8 @@
       '<button type="button" class="c-collapse" title="Show / hide controls">▾</button></div>' +
       '<div class="c-body">' +
       '<div class="c-row c-modes"></div><div class="c-hint"></div>' +
-      '<div class="c-row c-tune"><input class="c-input" list="dvs-c-list" autocomplete="off" spellcheck="false" ' +
-      'placeholder="TG, reflector or name…" aria-label="Tune target"><datalist id="dvs-c-list"></datalist>' +
+      '<div class="c-row c-tune"><span class="c-wrap"><input class="c-input" autocomplete="off" spellcheck="false" ' +
+      'placeholder="TG, reflector or name…" aria-label="Tune target"><div class="c-sugg" role="listbox"></div></span>' +
       '<button type="button" class="c-go">Tune</button>' +
       '<button type="button" class="c-unlink">Disconnect</button></div>' +
       '<div class="c-row c-presets"></div><div class="c-row c-recent"></div>' +
@@ -288,7 +310,20 @@
       tune(v);
     };
     $(".c-go").onclick = doTune;
-    input.addEventListener("keydown", function (e) { if (e.key === "Enter") doTune(); });
+    input.addEventListener("input", suggest);
+    input.addEventListener("focus", suggest);
+    input.addEventListener("blur", function () { setTimeout(closeSugg, 150); });
+    input.addEventListener("keydown", function (e) {
+      var open = $(".c-sugg").classList.contains("open");
+      if (e.key === "ArrowDown") { if (!open) suggest(); moveSugg(1); e.preventDefault(); }
+      else if (e.key === "ArrowUp") { moveSugg(-1); e.preventDefault(); }
+      else if (e.key === "Escape") closeSugg();
+      else if (e.key === "Enter") {
+        var sel = card.querySelector(".c-sugg .it.sel");
+        if (open && sel) { closeSugg(); tune(sel.dataset.v); }
+        else { closeSugg(); doTune(); }
+      }
+    });
     $(".c-unlink").onclick = function () {
       if (!st || !st.unlink) return;
       act({ a: "unlink" }, "Disconnected (" + st.unlink + ")");

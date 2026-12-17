@@ -314,3 +314,16 @@ html.dvs #dvs-control .c-presets { flex-wrap: nowrap; overflow-x: auto; gap: 6px
 html.dvs #dvs-control .c-presets .chip { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12px; gap: 5px; }
 html.dvs #dvs-control .c-presets .chip b { font-weight: 600; }
 html.dvs #dvs-control .c-presets .chip.add { padding: 4px 11px; font-size: 14px; line-height: 1; }
+
+/* tune suggestions: one line per entry, "TG  NAME" */
+html.dvs #dvs-control .c-wrap { position: relative; flex: 1; min-width: 180px; display: flex; }
+html.dvs #dvs-control .c-wrap .c-input { width: 100%; }
+html.dvs #dvs-control .c-sugg { display: none; position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + 4px);
+  max-height: 320px; overflow-y: auto; background: var(--card2); border: 1px solid var(--border);
+  border-radius: 10px; box-shadow: var(--shadow); padding: 4px; }
+html.dvs #dvs-control .c-sugg.open { display: block; }
+html.dvs #dvs-control .c-sugg .it { display: flex; gap: 12px; align-items: baseline; padding: 6px 10px;
+  border-radius: 7px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html.dvs #dvs-control .c-sugg .it:hover, html.dvs #dvs-control .c-sugg .it.sel { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+html.dvs #dvs-control .c-sugg .tg { color: var(--tg); font: 700 13px ui-monospace, Menlo, Consolas, monospace; min-width: 64px; }
+html.dvs #dvs-control .c-sugg .nm { color: var(--text); font-size: 13px; overflow: hidden; text-overflow: ellipsis; }
