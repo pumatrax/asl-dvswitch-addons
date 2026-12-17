@@ -37,7 +37,7 @@ A "Node control" card above the On-air card (Modern skin only; collapsible):
 - **Disconnect:** tunes the mode's Unlink target (4000 on BrandMeister, `disconnect` on YSF, 9999 on NXDN/P25, `U` on D-Star)
 - **Preset chips:**
   - the node-wide set comes from `/etc/dvswitch-skin/presets.json` (copy `presets.example.json` there)
-  - "Save current" adds per-browser presets
+  - "+" saves the current target as a per-browser preset
   - a `"mode":"BM"` preset works in DMR or STFU; any other mode switches first
 - **Recent** tunes per mode, slot 1/2, mute, refresh status, reload databases
 

@@ -130,8 +130,8 @@
     all.forEach(function (p, i) {
       var b = el("button", "chip" + (presetMatches(p) ? " on" : ""));
       b.type = "button";
-      b.appendChild(el("b", "", p.label));
       b.appendChild(el("span", "", (p.mode && p.mode !== "BM" ? (MODE_LABEL[p.mode] || p.mode) + " " : "") + p.tg));
+      b.appendChild(el("b", "", p.label));
       b.title = (p.mode === "BM" ? "BrandMeister (DMR or STFU)" : (p.mode || "current mode")) + " → " + p.tg;
       b.onclick = function () { runPreset(p); };
       if (i >= presets.length) {
@@ -148,7 +148,7 @@
       }
       box.appendChild(b);
     });
-    var add = el("button", "chip add", "★ Save current");
+    var add = el("button", "chip add", "+");
     add.type = "button";
     add.title = "Save the current mode + target as a preset (stored in this browser)";
     add.onclick = function () {

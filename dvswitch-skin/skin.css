@@ -307,3 +307,10 @@ html.dvs #dvs-control {
   #dvs-control .c-toast { position: static; max-width: none; margin-top: 10px; }
   #dvs-control .c-modes button { flex: 1 1 30%; }
 }
+
+/* presets: one compact scrolling line, "TG name" */
+html.dvs #dvs-control .c-presets { flex-wrap: nowrap; overflow-x: auto; gap: 6px; padding-bottom: 4px;
+  scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+html.dvs #dvs-control .c-presets .chip { flex: none; white-space: nowrap; padding: 4px 10px; font-size: 12px; gap: 5px; }
+html.dvs #dvs-control .c-presets .chip b { font-weight: 600; }
+html.dvs #dvs-control .c-presets .chip.add { padding: 4px 11px; font-size: 14px; line-height: 1; }
