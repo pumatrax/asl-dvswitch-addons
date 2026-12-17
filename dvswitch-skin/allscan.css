@@ -1,0 +1,171 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* allscan skin: modern theme for AllScan (/allscan/), matching dvswitch-skin.
+   Injected by Apache (mod_substitute); AllScan's files are untouched.
+   Scoped to html.dvs so "Classic" restores the original look. */
+
+html.dvs {
+  --bg: #0b1220; --bg2: #0f1a2e; --card: #131f35; --card2: #182742; --border: #22324f;
+  --text: #e6edf7; --muted: #8da0bd; --accent: #4da3ff; --tg: #ffb547;
+  --green: #2ecc71; --amber: #f5a623; --red: #ff5d5d; --live: #ff7a1a; --purple: #b07cff;
+  --radius: 14px; --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+  background: radial-gradient(1200px 600px at 10% -10%, var(--bg2), var(--bg)) fixed !important;
+}
+html.dvs.dvs-light {
+  --bg: #eef2f8; --bg2: #e4eaf3; --card: #ffffff; --card2: #f5f8fc; --border: #d5deea;
+  --text: #15233b; --muted: #5d6f8a; --accent: #1f6fd1; --tg: #c46a00;
+  --shadow: 0 6px 18px rgba(20, 40, 80, .10);
+  color-scheme: light;
+}
+
+html.dvs body {
+  color: var(--text) !important; max-width: 1180px !important; padding: 0 14px 20px !important;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif !important;
+}
+html.dvs body, html.dvs textarea, html.dvs input, html.dvs select { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif; }
+html.dvs a, html.dvs a:link, html.dvs a:visited, html.dvs .nodeNum { color: var(--accent) !important; }
+html.dvs a:hover { text-decoration: underline !important; }
+html.dvs ::-webkit-scrollbar { background-color: var(--bg2); }
+html.dvs ::-webkit-scrollbar-thumb { background: var(--border); }
+
+/* ---------- header ---------- */
+html.dvs header {
+  display: flex !important; align-items: center; gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--card2), var(--card)) !important;
+  border: 1px solid var(--border); border-radius: var(--radius) !important;
+  box-shadow: var(--shadow); padding: 14px 20px !important; margin: 18px 0 6px;
+  font-size: 15px !important; color: var(--muted) !important; text-align: left;
+}
+html.dvs header a.logo { color: var(--text) !important; font-size: 20px; font-weight: 800; letter-spacing: .3px; }
+html.dvs header a.title { color: var(--text) !important; font-weight: 600; }
+html.dvs header small { color: var(--muted); }
+html.dvs header .dvs-tools { margin-left: auto; }
+html.dvs body > br:first-of-type { display: none; }
+.dvs-tools { display: inline-flex; gap: 8px; }
+.dvs-tools button {
+  background: var(--card2, #333) !important; color: var(--text, #fff) !important;
+  border: 1px solid var(--border, #555) !important; border-radius: 999px !important;
+  padding: 6px 14px !important; font: 600 13px system-ui, sans-serif !important; cursor: pointer;
+}
+.dvs-tools button:hover { border-color: var(--accent, #4da3ff) !important; }
+
+/* ---------- section titles ---------- */
+html.dvs h2 {
+  color: var(--muted) !important; font-style: normal !important; font-size: 12px !important;
+  text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700;
+  text-align: left; margin: 18px 2px 8px !important;
+}
+html.dvs h1, html.dvs h3, html.dvs h4, html.dvs fieldset legend { color: var(--text) !important; }
+
+/* ---------- status banner ---------- */
+#dvs-node { display: none; }
+html.dvs #dvs-node {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 4px 18px; align-items: center;
+  background: linear-gradient(135deg, var(--card2), var(--card));
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 16px 22px; margin: 14px 0 4px; text-align: left;
+}
+#dvs-node .n-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+#dvs-node .n-main { font: 800 26px/1.1 ui-monospace, Menlo, Consolas, monospace; letter-spacing: 1px; }
+#dvs-node .n-state { color: var(--muted); font-size: 14px; margin-top: 2px; }
+#dvs-node .n-side { text-align: right; color: var(--muted); font-size: 13px; }
+#dvs-node .n-side b { color: var(--text); font-size: 22px; display: block; }
+#dvs-node .n-links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+#dvs-node .n-links span { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 2px 9px; font: 600 12px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+#dvs-node .n-links span.keyed { color: var(--live); border-color: var(--live); }
+html.dvs #dvs-node.st-rx { border-color: var(--green); box-shadow: 0 0 0 1px var(--green), 0 0 28px color-mix(in srgb, var(--green) 30%, transparent); }
+html.dvs #dvs-node.st-tx { border-color: var(--red); box-shadow: 0 0 0 1px var(--red), 0 0 28px color-mix(in srgb, var(--red) 30%, transparent); }
+html.dvs #dvs-node.st-link { border-color: var(--live); box-shadow: 0 0 0 1px var(--live), 0 0 28px color-mix(in srgb, var(--live) 30%, transparent); }
+#dvs-node.st-rx .n-dot { background: var(--green); animation: dvs-pulse 1s infinite; }
+#dvs-node.st-tx .n-dot { background: var(--red); box-shadow: 0 0 12px var(--red); animation: dvs-pulse 1s infinite; }
+#dvs-node.st-link .n-dot { background: var(--live); box-shadow: 0 0 12px var(--live); animation: dvs-pulse 1s infinite; }
+#dvs-node.st-wait .n-dot { background: var(--muted); box-shadow: none; }
+@keyframes dvs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+
+/* ---------- cards ---------- */
+html.dvs div.twrap, html.dvs #nodeForm fieldset, html.dvs table.favs, html.dvs #statmsg {
+  background: var(--card) !important; border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important; box-shadow: var(--shadow);
+}
+html.dvs div.twrap { display: block; overflow: hidden; }
+html.dvs div.twrap + br { display: none; }
+html.dvs #nodeForm { display: block; }
+html.dvs #nodeForm fieldset { display: block; margin: 14px 0 0 !important; padding: 14px 16px !important; text-align: left; }
+
+/* ---------- tables ---------- */
+html.dvs table, html.dvs table tr th, html.dvs table tr td { border: 0 !important; border-radius: 0 !important; }
+html.dvs table.grid, html.dvs table.favs { width: 100%; }
+html.dvs table.grid thead tr, html.dvs table.favs thead tr { background: transparent !important; }
+html.dvs table.grid th, html.dvs table.favs th {
+  color: var(--muted) !important; font-size: 11px; font-weight: 600; text-transform: uppercase;
+  letter-spacing: .8px; padding: 9px 8px !important; border-bottom: 1px solid var(--border) !important;
+}
+html.dvs table.grid thead tr:first-child th { color: var(--text) !important; font-size: 13px; text-transform: none; letter-spacing: 0; }
+html.dvs table.grid thead tr:first-child th i { font-style: normal; }
+html.dvs table.grid td, html.dvs table.favs td {
+  padding: 8px !important; border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent) !important;
+}
+html.dvs table tr:last-child td { border-bottom: 0 !important; }
+html.dvs table.favs th a { color: var(--muted) !important; }
+html.dvs table.favs { border-collapse: separate; overflow: hidden; margin: 0 0 12px !important; }
+html.dvs table.favs tbody tr:hover, html.dvs table.favs tr:hover td { background: var(--card2) !important; }
+html.dvs table.favs td.nodeNum { font: 700 13px ui-monospace, Menlo, Consolas, monospace; }
+html.dvs table.favs td:first-child { color: var(--muted); }
+
+/* connection status row states (AllScan classes) */
+html.dvs table.grid tr.gColor td { background: color-mix(in srgb, var(--green) 10%, transparent) !important; }
+html.dvs table.grid tr.lColor td { background: color-mix(in srgb, var(--green) 28%, transparent) !important; color: var(--text) !important; }
+html.dvs table.grid tr.tColor td { background: color-mix(in srgb, var(--red) 28%, transparent) !important; color: var(--text) !important; }
+html.dvs table.grid tr.bColor td { background: color-mix(in srgb, var(--amber) 28%, transparent) !important; color: var(--text) !important; }
+html.dvs table.grid tr.rColor td, html.dvs table.grid tr.rColor td a {
+  background: color-mix(in srgb, var(--live) 26%, transparent) !important; color: var(--text) !important; }
+html.dvs table.grid tr.cColor td { background: color-mix(in srgb, var(--purple) 24%, transparent) !important; color: var(--text) !important; }
+
+/* ---------- controls ---------- */
+html.dvs input[type=text], html.dvs input[type=number], html.dvs input[type=password],
+html.dvs input[type=time], html.dvs select, html.dvs textarea {
+  background: var(--bg2) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 10px; padding: 7px 10px !important; font-size: 14px !important;
+}
+html.dvs input:focus, html.dvs select:focus, html.dvs textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+html.dvs #node { width: 8em !important; font: 700 18px ui-monospace, Menlo, Consolas, monospace !important; padding: 8px 12px !important; }
+html.dvs #nodeForm label[for=node] { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin-right: 4px; }
+html.dvs input[type=button], html.dvs input[type=submit], html.dvs .favEditActions button {
+  background: var(--card2) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 10px !important;
+  padding: 8px 14px !important; margin: 4px 2px !important; font: 600 13px system-ui, sans-serif !important; cursor: pointer;
+}
+html.dvs input[type=button]:hover, html.dvs input[type=submit]:hover, html.dvs .favEditActions button:hover { border-color: var(--accent) !important; }
+html.dvs input.small, html.dvs input[type=button].small, html.dvs input[type=submit].small { padding: 5px 11px !important; font-size: 12px !important; }
+html.dvs #nodeForm input[value="Connect"] { background: color-mix(in srgb, var(--green) 22%, var(--card2)) !important; border-color: var(--green) !important; }
+html.dvs #nodeForm input[value="Disconnect"] { background: color-mix(in srgb, var(--red) 22%, var(--card2)) !important; border-color: var(--red) !important; }
+html.dvs #nodeForm input[value="Monitor"], html.dvs #nodeForm input[value="Local Mon"] { background: color-mix(in srgb, var(--accent) 20%, var(--card2)) !important; border-color: var(--accent) !important; }
+html.dvs #nodeForm input[type=checkbox] { accent-color: var(--accent); vertical-align: middle; }
+html.dvs #nodeForm label { color: var(--muted); }
+
+/* ---------- messages / footer ---------- */
+html.dvs #statmsg { color: var(--muted) !important; padding: 10px 14px !important; font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace !important; }
+html.dvs #scanmsg { color: var(--muted) !important; }
+html.dvs #cputemp span, html.dvs #cputemp { border-radius: 6px; padding: 1px 6px; }
+html.dvs .greenborder { border-color: var(--green) !important; border-radius: var(--radius) !important; min-width: 0 !important; }
+html.dvs pre { background: var(--bg2) !important; border: 1px solid var(--border); border-radius: 10px; }
+
+/* modals (Favorites editor / scheduler) */
+html.dvs .favEditModal { background: rgba(5, 10, 20, .72) !important; }
+html.dvs .favEditPanel {
+  background: var(--card) !important; border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important; box-shadow: var(--shadow) !important; color: var(--text);
+}
+html.dvs .favEditPanel h3 { color: var(--text) !important; }
+html.dvs .favEditPanel label { color: var(--muted) !important; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 760px) {
+  html.dvs body { padding: 0 8px 16px !important; min-width: 0 !important; }
+  html.dvs table.favs { display: block; overflow-x: auto; }
+  html.dvs table.grid { min-width: 0 !important; }
+  html.dvs #statmsg { min-width: 0 !important; width: auto; max-width: 100%; box-sizing: border-box; }
+  html.dvs #dvs-node { grid-template-columns: auto 1fr; }
+  html.dvs #dvs-node .n-side { grid-column: 1 / -1; text-align: left; }
+}

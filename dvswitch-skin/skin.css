@@ -1,0 +1,249 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* dvswitch-skin: modern theme for the stock DVSwitch dashboard (/dvswitch/).
+   Injected by Apache (mod_substitute); package files are untouched.
+   Everything is scoped to html.dvs so "Classic" mode restores the original. */
+
+html.dvs {
+  --bg: #0b1220;
+  --bg2: #0f1a2e;
+  --card: #131f35;
+  --card2: #182742;
+  --border: #22324f;
+  --text: #e6edf7;
+  --muted: #8da0bd;
+  --accent: #4da3ff;
+  --tg: #ffb547;
+  --green: #2ecc71;
+  --amber: #f5a623;
+  --red: #ff5d5d;
+  --live: #ff7a1a;
+  --radius: 14px;
+  --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  color-scheme: dark;
+}
+html.dvs.dvs-light {
+  --bg: #eef2f8;
+  --bg2: #e4eaf3;
+  --card: #ffffff;
+  --card2: #f5f8fc;
+  --border: #d5deea;
+  --text: #15233b;
+  --muted: #5d6f8a;
+  --accent: #1f6fd1;
+  --tg: #c46a00;
+  --shadow: 0 6px 18px rgba(20, 40, 80, .10);
+  color-scheme: light;
+}
+
+/* ---------- page ---------- */
+html.dvs body {
+  background: radial-gradient(1200px 600px at 10% -10%, var(--bg2), var(--bg)) fixed !important;
+  color: var(--text) !important;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif !important;
+  margin: 0;
+}
+html.dvs body > center > fieldset {
+  width: auto !important;
+  max-width: 1180px;
+  margin: 18px auto !important;
+  padding: 0 14px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  font-size: 14px !important;
+}
+html.dvs a { color: var(--accent) !important; text-decoration: none; }
+html.dvs a:hover { text-decoration: underline; }
+
+/* ---------- header ---------- */
+html.dvs .header {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--card2), var(--card));
+  border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 20px; margin-bottom: 14px; text-align: left;
+}
+html.dvs .header center { display: contents; }
+html.dvs .header h2 { margin: 0; font-size: 20px; font-weight: 700; letter-spacing: .3px; color: var(--text); }
+html.dvs .header h2 small { color: var(--muted); font-weight: 500; font-size: 14px; margin-left: 8px; }
+.dvs-tools { display: flex; gap: 8px; }
+.dvs-tools button, html.dvs .button {
+  background: var(--card2) !important; color: var(--text) !important;
+  border: 1px solid var(--border) !important; border-radius: 999px !important;
+  padding: 6px 14px !important; font: 600 13px system-ui, sans-serif !important;
+  cursor: pointer; box-shadow: none !important;
+}
+.dvs-tools button:hover, html.dvs .button:hover { border-color: var(--accent) !important; }
+html.dvs .button img { filter: none; height: 16px; }
+
+/* ---------- neutralize the package stylesheet (css.php) ---------- */
+html.dvs .container, html.dvs .content, html.dvs .content2, html.dvs .nav,
+html.dvs .contentwide {
+  background: transparent !important; color: var(--text) !important;
+}
+html.dvs .container { width: auto !important; }
+html.dvs .nav { width: auto !important; float: none !important; padding: 0 !important; }
+html.dvs table, html.dvs table tr, html.dvs table tr:nth-child(even), html.dvs table tr:nth-child(odd) {
+  background: transparent !important; color: var(--text) !important;
+}
+html.dvs table { border: 0 !important; font-family: inherit !important; }
+html.dvs table th, html.dvs table td { font-family: inherit !important; text-shadow: none !important; }
+html.dvs fieldset td, html.dvs #lastHerd td:first-child { font-variant-numeric: tabular-nums; }
+
+/* ---------- layout ---------- */
+html.dvs .container > table,
+html.dvs .container > table > tbody > tr > td { background: transparent !important; border: 0 !important; }
+html.dvs .container > table { width: 100% !important; }
+html.dvs .container > table > tbody > tr > td.hide { width: 230px !important; padding-right: 14px; }
+html.dvs .content center, html.dvs .content2 { text-align: left; }
+html.dvs .content > center > div > span:first-child,
+html.dvs #modeInfo > span, html.dvs #sysInfo > span,
+html.dvs #lastHerd > span, html.dvs #localTxs span[style*="14px"] {
+  display: block; color: var(--muted) !important; font-size: 12px !important;
+  text-transform: uppercase; letter-spacing: 1.2px; margin: 4px 2px 0;
+}
+
+/* ---------- cards ---------- */
+html.dvs fieldset fieldset,
+html.dvs #modeInfo fieldset, html.dvs #lastHerd fieldset,
+html.dvs #localTxs fieldset, html.dvs #sysInfo fieldset {
+  width: auto !important;
+  background: var(--card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow) !important;
+  padding: 10px 12px !important;
+  margin: 8px 0 16px !important;
+  font-size: 13px !important;
+}
+html.dvs #modeInfo fieldset { padding: 8px !important; }
+
+/* ---------- tables ---------- */
+html.dvs fieldset table { width: 100% !important; border-collapse: separate !important; border-spacing: 0 !important; background: transparent !important; }
+html.dvs fieldset th {
+  background: transparent !important; color: var(--muted) !important;
+  font-size: 11px !important; font-weight: 600 !important; text-transform: uppercase;
+  letter-spacing: .8px; border: 0 !important; border-bottom: 1px solid var(--border) !important;
+  padding: 7px 8px !important; text-align: left;
+}
+html.dvs fieldset td {
+  background: transparent !important; color: var(--text) !important;
+  border: 0 !important; border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent) !important;
+  padding: 7px 8px !important; font-size: 13px !important;
+}
+html.dvs fieldset tr:last-child td { border-bottom: 0 !important; }
+html.dvs #lastHerd tr:hover td, html.dvs #localTxs tr:hover td { background: var(--card2) !important; }
+html.dvs #modeInfo table { margin: 0 0 6px !important; }
+html.dvs #modeInfo th[colspan] { color: var(--text) !important; font-size: 12px !important; }
+html.dvs #modeInfo br { display: none; }
+
+/* semantic colors from the original inline styles */
+html.dvs span[style*="b5651d"], html.dvs td[style*="ef7215"] { color: var(--tg) !important; }
+html.dvs td[style*="b44010"] { color: var(--accent) !important; font-weight: 700 !important; }
+html.dvs td[style*="color:green"] { color: var(--green) !important; }
+html.dvs td[style*="464646"], html.dvs span[style*="464646"], html.dvs span[style*="b0b0b0"] { color: var(--muted) !important; }
+html.dvs span[style*="effd5f"] { color: var(--tg) !important; }
+
+/* pills: status / quality cells */
+html.dvs fieldset td[style*="#1d1;"], html.dvs fieldset td[style*="#0b0"],
+html.dvs fieldset td[style*="12AD2A"], html.dvs fieldset td[style*="#fa0"],
+html.dvs fieldset td[style*="#f33;"], html.dvs fieldset td[style*="#f93;"],
+html.dvs fieldset td[style*="#ff9;"], html.dvs fieldset td[style*="#f9f;"],
+html.dvs fieldset td[style*="#c9f;"], html.dvs fieldset td[style*="#ade;"] {
+  font-weight: 700 !important; text-align: center; border-radius: 8px;
+  border-bottom-color: transparent !important;
+}
+html.dvs fieldset td[style*="#1d1;"], html.dvs fieldset td[style*="#0b0"], html.dvs fieldset td[style*="12AD2A"] {
+  background: color-mix(in srgb, var(--green) 18%, transparent) !important; color: var(--green) !important;
+}
+html.dvs fieldset td[style*="#fa0"] { background: color-mix(in srgb, var(--amber) 20%, transparent) !important; color: var(--amber) !important; }
+html.dvs fieldset td[style*="#f33;"] { background: color-mix(in srgb, var(--red) 20%, transparent) !important; color: var(--red) !important; }
+html.dvs fieldset td[style*="#f93;"], html.dvs fieldset td[style*="#ff9;"], html.dvs fieldset td[style*="#f9f;"],
+html.dvs fieldset td[style*="#c9f;"], html.dvs fieldset td[style*="#ade;"] {
+  background: color-mix(in srgb, var(--live) 22%, transparent) !important; color: var(--live) !important;
+  animation: dvs-pulse 1.6s ease-in-out infinite;
+}
+/* in the status panel these colors mean "listening in mode X", not a live call */
+html.dvs #modeInfo td[style*="#f93;"], html.dvs #modeInfo td[style*="#ff9;"],
+html.dvs #modeInfo td[style*="#f9f;"], html.dvs #modeInfo td[style*="#c9f;"],
+html.dvs #modeInfo td[style*="#ade;"] {
+  background: color-mix(in srgb, var(--accent) 18%, transparent) !important;
+  color: var(--accent) !important; animation: none;
+}
+html.dvs #sysInfo td[style*="12AD2A"] { font-size: 12px !important; padding: 5px 4px !important; }
+html.dvs #sysInfo table { border-spacing: 4px 0 !important; }
+
+/* ---------- hero: now talking / last heard ---------- */
+#dvs-hero { display: none; }
+html.dvs #dvs-hero {
+  display: grid; grid-template-columns: 1fr auto; gap: 6px 18px; align-items: center;
+  background: linear-gradient(135deg, var(--card2), var(--card));
+  border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 22px; margin: 8px 0 16px; text-align: left; position: relative; overflow: hidden;
+}
+html.dvs #dvs-hero.live { border-color: var(--live); box-shadow: 0 0 0 1px var(--live), 0 0 32px color-mix(in srgb, var(--live) 35%, transparent); }
+#dvs-hero .h-state { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px;
+  color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; }
+#dvs-hero .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); }
+#dvs-hero.live .h-state { color: var(--live); }
+#dvs-hero.live .dot { background: var(--live); animation: dvs-pulse 1s ease-in-out infinite; box-shadow: 0 0 12px var(--live); }
+#dvs-hero .h-call { font: 800 clamp(40px, 7vw, 72px)/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 2px; }
+#dvs-hero .h-call a { color: var(--text) !important; }
+#dvs-hero .h-name { color: var(--muted); font-size: 18px; margin-top: 6px; }
+#dvs-hero .h-side { text-align: right; }
+#dvs-hero .h-tg { font-size: 28px; font-weight: 800; color: var(--tg); }
+#dvs-hero .h-mode { color: var(--muted); font-size: 13px; margin-top: 2px; }
+#dvs-hero .h-timer { font: 700 30px ui-monospace, Menlo, Consolas, monospace; margin-top: 6px; }
+#dvs-hero.live .h-timer { color: var(--live); }
+#dvs-hero .h-stats { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+#dvs-hero .chip { background: var(--bg2); border: 1px solid var(--border); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; color: var(--muted); }
+#dvs-hero .chip b { color: var(--text); }
+#dvs-hero .h-recent { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
+  border-top: 1px solid var(--border); padding-top: 10px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+#dvs-hero .h-recent a { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 2px 8px; font: 600 12px ui-monospace, Menlo, Consolas, monospace; }
+
+@keyframes dvs-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ---------- footer ---------- */
+html.dvs .content > center > span[style*="7pt"] { color: var(--muted) !important; opacity: .7; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 860px) {
+  html.dvs body > center > fieldset { max-width: 100vw; box-sizing: border-box; padding: 0 8px !important; margin-top: 8px !important; }
+  html.dvs .container > table, html.dvs .container > table > tbody,
+  html.dvs .container > table > tbody > tr { display: block; width: 100% !important; }
+  html.dvs #lastHerd fieldset, html.dvs #localTxs fieldset {
+    display: block; max-width: calc(100vw - 16px); box-sizing: border-box; overflow-x: auto; }
+  html.dvs .header { padding: 10px 14px; }
+  html.dvs .header h2 small { display: block; margin: 2px 0 0; }
+  html.dvs #dvs-hero .h-call { font-size: 44px; }
+  html.dvs #dvs-hero { padding: 14px 16px; max-width: calc(100vw - 16px); box-sizing: border-box; }
+  html.dvs .container > table > tbody > tr > td { display: block; width: auto !important; padding: 0 !important; }
+  html.dvs #lastHerd fieldset, html.dvs #localTxs fieldset, html.dvs #sysInfo fieldset { overflow-x: auto; }
+  html.dvs #dvs-hero { grid-template-columns: 1fr; }
+  html.dvs #dvs-hero .h-side { text-align: left; }
+}
+
+/* fieldsets default to min-width: min-content, which lets the no-wrap
+   activity table push the whole page wider than a phone screen */
+html.dvs fieldset { min-width: 0 !important; min-inline-size: 0 !important; }
+
+@media (max-width: 860px) {
+  /* phones: Last Heard + activity first, status panel after */
+  html.dvs .container > table > tbody > tr { display: flex !important; flex-direction: column; }
+  html.dvs .container > table > tbody > tr > td.hide { order: 2; width: auto !important; padding: 0 !important; }
+  html.dvs .container > table > tbody > tr > td { height: auto !important; }
+}
+
+/* RX Monitor: blink red while audio is playing (works in Classic too) */
+.button.dvs-rx-on, html.dvs .button.dvs-rx-on {
+  background: #d92b2b !important; color: #fff !important; border-color: #ff6b6b !important;
+  animation: dvs-rx-blink 1s ease-in-out infinite;
+}
+@keyframes dvs-rx-blink {
+  0%, 100% { background: #d92b2b; box-shadow: 0 0 14px rgba(255, 60, 60, .8); }
+  50% { background: #6e1414; box-shadow: 0 0 0 rgba(255, 60, 60, 0); }
+}

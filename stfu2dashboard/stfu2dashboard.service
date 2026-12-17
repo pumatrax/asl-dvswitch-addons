@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+[Unit]
+Description=Show STFU calls (with loss/BER/jitter) on the DVSwitch dashboard
+After=stfu.service network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 -I /usr/local/bin/stfu2dashboard.py
+Restart=always
+RestartSec=5
+# Root only for reading raw packets (CAP_NET_RAW) and writing root-owned logs.
+CapabilityBoundingSet=CAP_NET_RAW
+AmbientCapabilities=
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/log/mmdvm
+ProtectHome=yes
+PrivateTmp=no
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_PACKET AF_UNIX
+MemoryMax=64M
+
+[Install]
+WantedBy=multi-user.target
